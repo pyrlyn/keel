@@ -8,6 +8,7 @@ These specifications are bound to a Figma design file. Each screen doc has a **F
 
 - The Figma file link
 - That screen's frame link
+- Links to the frames of its empty, loading and error states
 - A “last synced” date
 
 In the Figma file, the label above each frame links back to its specification.
@@ -19,7 +20,7 @@ In the Figma file, the label above each frame links back to its specification.
 Whenever the Figma design changes:
 
 1. Update the corresponding screen specification in the same change (or immediately after, in the same pull request / commit series).
-2. Refresh the frame link if the frame was replaced or moved.
+2. Refresh the frame link and the state frame links if a frame was replaced or moved.
 3. Set **Last synced** to the date the doc was aligned with Figma.
 4. Note any intentional lag (for example, a spike exploring a layout that is not yet approved) explicitly in the screen doc — do not leave silent drift.
 
