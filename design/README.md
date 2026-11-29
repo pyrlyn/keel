@@ -4,13 +4,13 @@ This folder holds screen-by-screen design specifications for **Keel**. These doc
 
 ## Binding to Figma
 
-These specifications will be bound to a Figma design file. Each screen doc has a **Figma** section with:
+These specifications are bound to a Figma design file. Each screen doc has a **Figma** section with:
 
-- A placeholder for the Figma file link (TBD until the file exists)
-- A placeholder for that screen's frame link
+- The Figma file link
+- That screen's frame link
 - A “last synced” date
 
-Until the Figma file is created, every link is recorded as **TBD** and every “last synced” value is **never**.
+In the Figma file, the label above each frame links back to its specification.
 
 ## Synchronization rule
 
@@ -29,8 +29,8 @@ If Figma and a screen doc disagree, that is a defect in the documentation or the
 
 ## Figma file
 
-- **Figma file:** TBD
-- **Figma project / library:** TBD
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Figma project / library:** [Pyrlyn UIkit](https://www.figma.com/design/DYzhrhrlKOy09vNjp6JgAz/Pyrlyn-UIkit) for components, variables and styles. Components that only Keel needs are on the **Components** page of the Keel file.
 
 ## Screens
 

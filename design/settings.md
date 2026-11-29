@@ -47,8 +47,8 @@ A settings window or a workspace pane with a sidebar of sections: General, Appea
 
 ## Figma
 
-- **Figma file:** TBD
-- **Frame link:** TBD
-- **Last synced:** never
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=9-3091
+- **Last synced:** 2026-11-29
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.

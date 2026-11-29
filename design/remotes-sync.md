@@ -47,8 +47,8 @@ A remotes list (name, fetch/push URLs) plus a sync panel for the current branch:
 
 ## Figma
 
-- **Figma file:** TBD
-- **Frame link:** TBD
-- **Last synced:** never
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=9-2496
+- **Last synced:** 2026-11-29
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.
