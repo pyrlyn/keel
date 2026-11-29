@@ -48,6 +48,7 @@ A file view: gutter with revision, author, and date per line or per group of adj
 - **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
 - **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=8-2559
 - **State frames:** [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-8184) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-8512) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-8870)
+- **Light theme:** [Default](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-14070) · [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-16864) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-16961) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-17219)
 - **Last synced:** 2026-11-30
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.

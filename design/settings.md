@@ -50,6 +50,7 @@ A settings window or a workspace pane with a sidebar of sections: General, Appea
 - **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
 - **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=9-3091
 - **State frames:** [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=17-9362) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=17-9539) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=17-9708)
+- **Light theme:** [Default](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-18286) · [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-20282) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-20391) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-20518)
 - **Last synced:** 2026-11-30
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.

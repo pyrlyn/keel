@@ -51,6 +51,7 @@ A two-pane view: a graph-and-list of commits on the left (or top), and a commit 
 - **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
 - **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=8-1028
 - **State frames:** [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=15-6069) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=15-6440) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=15-6822)
+- **Light theme:** [Default](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=22-11730) · [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=22-12693) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=22-12794) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=22-13127)
 - **Last synced:** 2026-11-30
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.
