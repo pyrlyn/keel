@@ -45,8 +45,10 @@ A list of stashes (stash@{n}, message, date, branch it was made on) and a detail
 
 ## Figma
 
-- **Figma file:** TBD
-- **Frame link:** TBD
-- **Last synced:** never
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=8-2880
+- **State frames:** [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-9237) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-9486) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-9774)
+- **Light theme:** [Default](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-14373) · [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-17354) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-17468) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-17620)
+- **Last synced:** 2026-11-30
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.

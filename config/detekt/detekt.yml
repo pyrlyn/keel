@@ -1,0 +1,26 @@
+# Overrides on top of detekt's default config and the shared-settings file.
+style:
+  MagicNumber:
+    excludes: ['**/test/**']
+    # A named property already says what its number means; UI sizes and colours live in them.
+    ignorePropertyDeclaration: true
+  ReturnCount:
+    excludeGuardClauses: true
+complexity:
+  # One file per Git area (status, branches, stash, ...) keeps a command family together.
+  TooManyFunctions:
+    allowedFunctionsPerClass: 30
+    allowedFunctionsPerFile: 30
+    excludes: ['**/test/**']
+  # A composable's parameters are its whole interface, and its body is a layout tree.
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+    ignoreDefaultParameters: true
+  CyclomaticComplexMethod:
+    ignoreAnnotated: ['Composable']
+    ignoreSimpleWhenEntries: true
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']

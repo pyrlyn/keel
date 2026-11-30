@@ -2,7 +2,7 @@
 
 This document is the working plan for **Keel**, a desktop Git client. It describes what we intend to build, what we will not build, and the decisions that are still open. It will be revised as design and architecture work proceeds.
 
-**Status:** Planning.
+**Status:** First implementation of the screens in `design/` (see [GUIDE.md](GUIDE.md)). Hosting integration and the other items under "Open decisions" are still ahead.
 
 ## Goals
 
@@ -19,7 +19,7 @@ This document is the working plan for **Keel**, a desktop Git client. It describ
 - Keel is not an IDE, text editor, or project build tool. Editing files is out of scope except where a conflict resolver or commit message needs a focused editor surface.
 - Keel is not a Git hosting service, issue tracker, or CI/CD platform.
 - Keel will not try to replace every `git` plumbing command or recover every expert edge case in v1.
-- This repository will not contain application code during the planning phase; only structure and documentation.
+- During the planning phase this repository held only structure and documentation; that phase is over.
 - We will not invent a new version-control system. Keel is a client for Git.
 
 ## Target users
@@ -125,7 +125,7 @@ These are intentionally undecided. Spikes in a later milestone should compare op
 
 Dates are not committed. Order is the planning sequence.
 
-### M0 — Planning and documentation (current)
+### M0 — Planning and documentation
 
 Repository structure, product plan, and screen specifications. Figma file still TBD. No application code.
 
@@ -184,3 +184,21 @@ Command palette completeness, settings, accessibility, performance on large repo
 - How tightly Figma is bound into the development workflow (link format, review checklist).
 
 When a decision is made, it should be recorded here with a short rationale and a date, and any affected design specs should be updated.
+
+## Decisions
+
+Recorded 2026-11-29. The options weighed and the sources are in [RESEARCH.md](RESEARCH.md).
+
+| Decision | Choice | Rationale |
+| --- | --- | --- |
+| Platform strategy | Cross-platform from the first version: macOS (Apple Silicon), Windows and Linux (x86_64) | One code base on the JVM costs nothing extra per platform; platform conventions are followed where the toolkit allows (modifier keys, data folders). |
+| UI toolkit and language | Kotlin with Compose Multiplatform for desktop | Chosen by the project owner. |
+| Git backend | The system `git`, 2.38 or newer, run as a process | Behaves exactly like the user's Git, including hooks, config, credential helpers and signing; no library reimplements all of it. |
+| Default pull behaviour | Git's own `pull.rebase`; with nothing configured, a diverged branch asks whether to merge or rebase | Never silently creates a merge commit or rewrites commits. |
+| Interactive rebase | Not in the first version | The specification marks it optional. |
+| Submodule support | Status only | The specification marks deeper workflows as later. |
+| Credentials | Git's credential helper and the SSH agent; Keel shows no prompt of its own and stores no secrets | Keeps secrets out of Keel entirely. |
+| Keybindings | One preset following common Git clients, with `Ctrl` in place of `⌘` off macOS; viewable, not editable | The specification asks for discoverable defaults; rebinding is marked later. |
+| Localization | English only | As assumed by this plan. |
+
+Still open: license, pricing and distribution, the first Git host and account binding, the accessibility target level, and how Figma is bound into the workflow.

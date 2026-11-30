@@ -60,8 +60,10 @@ The commit composer may be docked at the bottom or side of this screen; its deta
 
 ## Figma
 
-- **Figma file:** TBD
-- **Frame link:** TBD
-- **Last synced:** never
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Frame link:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=7-580
+- **State frames:** [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=15-4415) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=15-4734) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=15-5081)
+- **Light theme:** [Default](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=20-10496) · [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=20-11555) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=20-11657) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=20-11845)
+- **Last synced:** 2026-11-30
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.

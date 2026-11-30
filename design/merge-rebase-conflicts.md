@@ -50,8 +50,10 @@ Support merge and rebase as first-class, recoverable operations, and provide a c
 
 ## Figma
 
-- **Figma file:** TBD
-- **Frame link:** TBD
-- **Last synced:** never
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Frame link:** [Conflict resolver](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=8-1883) · [Setup](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=8-2320)
+- **State frames:** [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-7292) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-7502) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=16-7843)
+- **Light theme:** [Conflict resolver](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-13532) · [Setup](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-13862) · [Empty](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-16009) · [Loading](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-16195) · [Error](https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel?node-id=23-16534)
+- **Last synced:** 2026-11-30
 
 This specification must stay synchronized with the Figma design. Update this section and the content above whenever the Figma frame changes.

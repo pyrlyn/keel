@@ -4,13 +4,15 @@ This folder holds screen-by-screen design specifications for **Keel**. These doc
 
 ## Binding to Figma
 
-These specifications will be bound to a Figma design file. Each screen doc has a **Figma** section with:
+These specifications are bound to a Figma design file. Each screen doc has a **Figma** section with:
 
-- A placeholder for the Figma file link (TBD until the file exists)
-- A placeholder for that screen's frame link
+- The Figma file link
+- That screen's frame link
+- Links to the frames of its empty, loading and error states
+- Links to the light-theme frames of the screen and of its states
 - A “last synced” date
 
-Until the Figma file is created, every link is recorded as **TBD** and every “last synced” value is **never**.
+In the Figma file, the label above each frame links back to its specification.
 
 ## Synchronization rule
 
@@ -19,7 +21,7 @@ Until the Figma file is created, every link is recorded as **TBD** and every “
 Whenever the Figma design changes:
 
 1. Update the corresponding screen specification in the same change (or immediately after, in the same pull request / commit series).
-2. Refresh the frame link if the frame was replaced or moved.
+2. Refresh the frame link, the state frame links and the light-theme links if a frame was replaced or moved.
 3. Set **Last synced** to the date the doc was aligned with Figma.
 4. Note any intentional lag (for example, a spike exploring a layout that is not yet approved) explicitly in the screen doc — do not leave silent drift.
 
@@ -29,8 +31,9 @@ If Figma and a screen doc disagree, that is a defect in the documentation or the
 
 ## Figma file
 
-- **Figma file:** TBD
-- **Figma project / library:** TBD
+- **Figma file:** https://www.figma.com/design/fYrJt2UySNAmNGx1XGWW86/Keel
+- **Figma project / library:** [Pyrlyn UIkit](https://www.figma.com/design/DYzhrhrlKOy09vNjp6JgAz/Pyrlyn-UIkit) for components, variables and styles. Components that only Keel needs are on the **Components** page of the Keel file.
+- **Themes:** dark frames are on the **Screens** page, light frames on the **Screens · Light** page. A light frame is the same frame switched to the UI kit's Light colour modes, so a change to a dark frame must be repeated on its light twin. The UI kit has no light values for the window materials (window, rim, sidebar, popover), so light frames take them from the **Keel · Material** variables of the Keel file.
 
 ## Screens
 
