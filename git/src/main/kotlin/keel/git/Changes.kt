@@ -5,7 +5,7 @@ import java.nio.file.Files
 /** Stages [paths] as they are in the working tree, deletions included. */
 suspend fun Repository.stage(paths: List<String>) {
     if (paths.isEmpty()) return
-    exec(listOf("add", "--all", Repository.PATH_SEPARATOR) + paths)
+    exec(listOf("add", "--all", Repository.PATH_SEPARATOR) + paths.map(Repository::literal))
 }
 
 suspend fun Repository.stageAll() {
@@ -19,9 +19,15 @@ suspend fun Repository.unstage(changes: List<FileChange>) {
     if (paths.isEmpty()) return
     if (resolve(HEAD) == null) {
         // Before the first commit there is no HEAD to restore from.
-        exec(listOf("rm", "--cached", "-r", "--quiet", Repository.PATH_SEPARATOR) + paths)
+        exec(
+            listOf("rm", "--cached", "-r", "--quiet", Repository.PATH_SEPARATOR) +
+                paths.map(Repository::literal),
+        )
     } else {
-        exec(listOf("restore", "--staged", Repository.PATH_SEPARATOR) + paths)
+        exec(
+            listOf("restore", "--staged", Repository.PATH_SEPARATOR) +
+                paths.map(Repository::literal),
+        )
     }
 }
 
@@ -33,8 +39,18 @@ suspend fun Repository.unstage(changes: List<FileChange>) {
 suspend fun Repository.discard(changes: List<FileChange>) {
     val untracked = changes.filter { it.area == ChangeArea.Untracked }.map { it.path }
     val tracked = changes.filter { it.area == ChangeArea.Unstaged }.map { it.path }
-    if (tracked.isNotEmpty()) exec(listOf("restore", "--worktree", Repository.PATH_SEPARATOR) + tracked)
-    if (untracked.isNotEmpty()) exec(listOf("clean", "--force", "--quiet", Repository.PATH_SEPARATOR) + untracked)
+    if (tracked.isNotEmpty()) {
+        exec(
+            listOf("restore", "--worktree", Repository.PATH_SEPARATOR) +
+                tracked.map(Repository::literal),
+        )
+    }
+    if (untracked.isNotEmpty()) {
+        exec(
+            listOf("clean", "--force", "--quiet", Repository.PATH_SEPARATOR) +
+                untracked.map(Repository::literal),
+        )
+    }
 }
 
 /** Applies a patch built by [PatchBuilder] for the same [use]. */

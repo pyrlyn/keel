@@ -64,14 +64,16 @@ object PatchBuilder {
         newCount: Int,
     ): String {
         val path = file.path
+        val oldSide = PatchParser.quotePath("a/", path)
+        val newSide = PatchParser.quotePath("b/", path)
         val creates = file.status == DiffStatus.Added && use == PatchUse.Unstage && oldCount == 0
         val deletes = file.status == DiffStatus.Deleted && use == PatchUse.Stage && newCount == 0
         return buildString {
-            append("diff --git a/$path b/$path\n")
+            append("diff --git $oldSide $newSide\n")
             if (creates) append("new file mode ${file.newMode ?: REGULAR_FILE_MODE}\n")
             if (deletes) append("deleted file mode ${file.oldMode ?: REGULAR_FILE_MODE}\n")
-            append(if (creates) "--- $NULL_DEVICE\n" else "--- a/$path\n")
-            append(if (deletes) "+++ $NULL_DEVICE\n" else "+++ b/$path\n")
+            append(if (creates) "--- $NULL_DEVICE\n" else "--- $oldSide\n")
+            append(if (deletes) "+++ $NULL_DEVICE\n" else "+++ $newSide\n")
         }
     }
 

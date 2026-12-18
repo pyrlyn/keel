@@ -72,9 +72,16 @@ fun Repository.writeResolution(
 /** Stages the working-tree file as the resolution; a file that no longer exists is staged as deleted. */
 suspend fun Repository.markResolved(path: String) {
     if (root.resolve(path).exists()) {
-        exec("add", Repository.PATH_SEPARATOR, path)
+        exec("add", Repository.PATH_SEPARATOR, Repository.literal(path))
     } else {
-        exec("rm", "--quiet", "--cached", "--ignore-unmatch", Repository.PATH_SEPARATOR, path)
+        exec(
+            "rm",
+            "--quiet",
+            "--cached",
+            "--ignore-unmatch",
+            Repository.PATH_SEPARATOR,
+            Repository.literal(path),
+        )
     }
 }
 
@@ -88,7 +95,7 @@ suspend fun Repository.configuredMergeTool(): String? = configValue("merge.tool"
 
 /** Opens the user's configured merge tool on [path] and waits until it closes. */
 suspend fun Repository.runMergeTool(path: String) {
-    exec("mergetool", "--no-prompt", Repository.PATH_SEPARATOR, path)
+    exec("mergetool", "--no-prompt", Repository.PATH_SEPARATOR, Repository.literal(path))
 }
 
 /** Parser for `ls-files --unmerged -z` records: `<mode> <object> <stage>\t<path>`. */
