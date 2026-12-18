@@ -323,4 +323,19 @@ class DiffTest {
     fun numstatCountsTextAndSkipsBinary() {
         assertEquals(7, NumstatParser.changedLines("3\t2\ta.txt\n-\t-\tbin.dat\n1\t1\tb.txt\n"))
     }
+
+    @Test
+    fun diffsOnlyTheNamedPathWhenItLooksLikeAGlob() =
+        repoTest {
+            commit("init", "[ab].txt" to "one\n", "a.txt" to "one\n")
+            write("[ab].txt", "two\n")
+            write("a.txt", "two\n")
+            write("n?.txt", "new\n")
+            write("n1.txt", "new\n")
+
+            assertEquals(listOf("[ab].txt"), files(DiffTarget.Worktree("[ab].txt")).map { it.path })
+            git("add", "--all")
+            assertEquals(listOf("[ab].txt"), files(DiffTarget.Index("[ab].txt")).map { it.path })
+            assertEquals(listOf("n?.txt"), files(DiffTarget.Untracked("n?.txt")).map { it.path })
+        }
 }

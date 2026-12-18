@@ -100,7 +100,9 @@ private suspend fun Repository.logPage(
             if (query.since.isNotBlank()) add("--since=${query.since}")
             if (query.until.isNotBlank()) add("--until=${query.until}")
             if (query.ref == null) addAll(EVERY_REF) else addAll(listOf(Repository.END_OF_OPTIONS, query.ref))
-            if (query.path.isNotBlank()) addAll(listOf(Repository.PATH_SEPARATOR, query.path))
+            if (query.path.isNotBlank()) {
+                addAll(listOf(Repository.PATH_SEPARATOR, Repository.literal(query.path)))
+            }
         }
     return LogParser.parse(query(args))
 }

@@ -145,7 +145,9 @@ private suspend fun Repository.runDiff(
             add("--unified=${options.contextLines}")
             if (options.ignoreWhitespace) add("--ignore-all-space")
         }
-    val pathArgs = { path: String? -> path?.let { listOf(Repository.PATH_SEPARATOR, it) }.orEmpty() }
+    val pathArgs = { path: String? ->
+        path?.let { listOf(Repository.PATH_SEPARATOR, Repository.literal(it)) }.orEmpty()
+    }
     val args =
         when (target) {
             is DiffTarget.Worktree -> {
@@ -157,7 +159,9 @@ private suspend fun Repository.runDiff(
             }
 
             is DiffTarget.Untracked -> {
-                listOf("diff", "--no-index") + common + listOf(Repository.PATH_SEPARATOR, NULL_DEVICE, target.path)
+                // --no-index takes file names, not pathspecs, so the path is already literal.
+                listOf("diff", "--no-index") + common +
+                    listOf(Repository.PATH_SEPARATOR, NULL_DEVICE, target.path)
             }
 
             is DiffTarget.Commit -> {
@@ -400,6 +404,38 @@ object PatchParser {
         val value = unquote(raw.substringBefore('\t'))
         return if (value == NULL_DEVICE) null else value.substringAfter('/')
     }
+
+    /**
+     * [prefix] + [path] as Git writes it in a patch header: C-quoted when it holds a quote, a
+     * backslash or a control character such as a tab or newline, which would break the header.
+     */
+    internal fun quotePath(
+        prefix: String,
+        path: String,
+    ): String {
+        val value = prefix + path
+        val special = value.any { it == '"' || it == '\\' || it.code < SPACE || it.code == DELETE }
+        if (!special) return value
+        val quoted = StringBuilder("\"")
+        for (char in value) {
+            val escape = QUOTED[char]
+            when {
+                escape != null -> quoted.append('\\').append(escape)
+                char.code < SPACE || char.code == DELETE -> quoted.append(octal(char.code))
+                else -> quoted.append(char)
+            }
+        }
+        return quoted.append('"').toString()
+    }
+
+    private fun octal(code: Int): String {
+        val digits = code.toString(OCTAL_RADIX).padStart(OCTAL_ESCAPE_LENGTH, '0')
+        return "\\" + digits
+    }
+
+    private val QUOTED = mapOf('"' to '"', '\\' to '\\', '\t' to 't', '\n' to 'n', '\r' to 'r')
+    private const val SPACE = 0x20
+    private const val DELETE = 0x7f
 
     private const val OCTAL_RADIX = 8
     private const val OCTAL_ESCAPE_LENGTH = 3

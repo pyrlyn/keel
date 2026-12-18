@@ -53,6 +53,12 @@ class Repository(
         internal const val PATH_SEPARATOR = "--"
 
         /**
+         * [path] as a pathspec that matches only that path. Git reads a plain pathspec as a glob,
+         * so a file named `[ab].txt` would also match `a.txt`; a leading `:` is pathspec magic.
+         */
+        internal fun literal(path: String): String = ":(literal)$path"
+
+        /**
          * Opens the repository that contains [path], or explains why it cannot be opened.
          *
          * The picker shows the three failures differently (missing, not a repository, no access).

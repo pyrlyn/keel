@@ -116,4 +116,82 @@ class ChangesTest {
             assertEquals("one\n", repository.readWorktreeFile("a.txt"))
             assertNull(repository.readWorktreeFile("missing.txt"))
         }
+
+    @Test
+    fun stagesOnlyTheNamedPathWhenItLooksLikeAGlob() =
+        repoTest {
+            commit("init", "a.txt" to "one\n")
+            write("[ab].txt", "new\n")
+            write("a.txt", "two\n")
+            write(":colon.txt", "colon\n")
+
+            repository.stage(listOf("[ab].txt", ":colon.txt"))
+
+            assertEquals(
+                listOf(
+                    FileChange(":colon.txt", ChangeArea.Staged, ChangeKind.Added),
+                    FileChange("[ab].txt", ChangeArea.Staged, ChangeKind.Added),
+                    FileChange("a.txt", ChangeArea.Unstaged, ChangeKind.Modified),
+                ),
+                repository.status().changes,
+            )
+        }
+
+    @Test
+    fun unstagesOnlyTheNamedPathWhenItLooksLikeAGlob() =
+        repoTest {
+            commit("init", "a.txt" to "one\n")
+            write("[ab].txt", "new\n")
+            write("a.txt", "two\n")
+            repository.stageAll()
+
+            val staged = repository.status().inArea(ChangeArea.Staged)
+            repository.unstage(staged.filter { it.path == "[ab].txt" })
+
+            assertEquals(
+                listOf(
+                    FileChange("a.txt", ChangeArea.Staged, ChangeKind.Modified),
+                    FileChange("[ab].txt", ChangeArea.Untracked, ChangeKind.Untracked),
+                ),
+                repository.status().changes,
+            )
+        }
+
+    @Test
+    fun unstagesOnlyTheNamedPathBeforeTheFirstCommit() =
+        repoTest {
+            write("[ab].txt", "new\n")
+            write("a.txt", "one\n")
+            repository.stageAll()
+
+            val staged = repository.status().inArea(ChangeArea.Staged)
+            repository.unstage(staged.filter { it.path == "[ab].txt" })
+
+            assertEquals(
+                listOf(
+                    FileChange("a.txt", ChangeArea.Staged, ChangeKind.Added),
+                    FileChange("[ab].txt", ChangeArea.Untracked, ChangeKind.Untracked),
+                ),
+                repository.status().changes,
+            )
+        }
+
+    @Test
+    fun discardsOnlyTheNamedPathsWhenTheyLookLikeGlobs() =
+        repoTest {
+            commit("init", "[ab].txt" to "one\n", "a.txt" to "one\n")
+            write("[ab].txt", "two\n")
+            write("a.txt", "two\n")
+            write("n?.txt", "junk\n")
+            write("n1.txt", "junk\n")
+            val changes =
+                repository.status().changes.filter { it.path == "[ab].txt" || it.path == "n?.txt" }
+
+            repository.discard(changes)
+
+            assertEquals("one\n", read("[ab].txt"))
+            assertEquals("two\n", read("a.txt"))
+            assertFalse(Files.exists(root.resolve("n?.txt")))
+            assertTrue(Files.exists(root.resolve("n1.txt")))
+        }
 }
