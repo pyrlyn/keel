@@ -1,3 +1,10 @@
+---
+title: Settings
+tags:
+  - keel
+  - spec
+---
+
 # Settings
 
 ## Purpose

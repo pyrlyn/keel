@@ -1,3 +1,10 @@
+---
+title: "Merge, rebase, and conflict resolver"
+tags:
+  - keel
+  - spec
+---
+
 # Merge, rebase, and conflict resolver
 
 ## Purpose

@@ -1,6 +1,13 @@
+---
+title: Keel guide
+tags:
+  - keel
+  - guide
+---
+
 # Keel guide
 
-How Keel is built, how to run and configure it, how to test it, and what it does not do. The screens themselves are specified in [`design/`](../design/README.md); the reasons for the choices below are in [RESEARCH.md](RESEARCH.md).
+How Keel is built, how to run and configure it, how to test it, and what it does not do. The screens themselves are specified in [[design/README|`design/`]]; the reasons for the choices below are in [[RESEARCH|RESEARCH.md]].
 
 ## Requirements
 

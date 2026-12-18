@@ -22,6 +22,7 @@ The [guide](docs/GUIDE.md) covers the requirements, configuration, testing and p
 
 ## Documentation
 
+- [Documentation home](docs/Home.md) — the map of every note; the documentation is an Obsidian vault rooted at this repository
 - [Guide](docs/GUIDE.md) — how Keel works, how to run, configure and test it, and its limitations
 - [Research](docs/RESEARCH.md) — the functionality in the specifications, the options weighed for each area, and the choices made
 - [Product plan](docs/PLAN.md) — goals, non-goals, audiences, platforms, features, architecture questions, roadmap, risks, and open decisions

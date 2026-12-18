@@ -1,3 +1,10 @@
+---
+title: Main workspace and changes
+tags:
+  - keel
+  - spec
+---
+
 # Main workspace and changes
 
 ## Purpose
@@ -12,7 +19,7 @@ A typical three-zone workspace:
 - **Navigation:** a sidebar or activity rail for Changes, History, Branches, Stash, Remotes, Tags, and Settings.
 - **Changes body:** a file list (unstaged, staged, conflicted, untracked) and a diff pane for the selected path. Filters and a search field sit above the list.
 
-The commit composer may be docked at the bottom or side of this screen; its detailed spec is in [commit-composer.md](commit-composer.md). The diff pane follows [diff-viewer.md](diff-viewer.md).
+The commit composer may be docked at the bottom or side of this screen; its detailed spec is in [[commit-composer|commit-composer.md]]. The diff pane follows [[diff-viewer|diff-viewer.md]].
 
 ## Components
 

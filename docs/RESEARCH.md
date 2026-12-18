@@ -1,6 +1,13 @@
+---
+title: Keel research
+tags:
+  - keel
+  - research
+---
+
 # Keel research
 
-This document records what the design specifications in [`../design/`](../design/README.md) ask for, the
+This document records what the design specifications in [[design/README|`../design/`]] ask for, the
 questions they leave open, and how each part is implemented: the options that were compared, the one
 chosen, the reason, and the sources.
 
@@ -13,7 +20,7 @@ fact that only a secondary source supports is marked **unverified**.
 ## 1. Functionality in the specification
 
 The specification is `design/README.md` plus fifteen screen documents. There is no `SPEC.md`; the product
-plan [`PLAN.md`](PLAN.md) gives background but the screen documents are the specification.
+plan [[PLAN|`PLAN.md`]] gives background but the screen documents are the specification.
 
 Shared conventions (`design/README.md`): one primary workspace window per repository with more windows
 allowed; persistent chrome (navigation, title with repository and branch, sync indicator); destructive

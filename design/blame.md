@@ -1,3 +1,10 @@
+---
+title: Blame
+tags:
+  - keel
+  - spec
+---
+
 # Blame
 
 ## Purpose

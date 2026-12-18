@@ -1,3 +1,10 @@
+---
+title: Commit composer
+tags:
+  - keel
+  - spec
+---
+
 # Commit composer
 
 ## Purpose
