@@ -1,3 +1,10 @@
+---
+title: Diff viewer
+tags:
+  - keel
+  - spec
+---
+
 # Diff viewer
 
 ## Purpose

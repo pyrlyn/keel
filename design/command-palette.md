@@ -1,3 +1,10 @@
+---
+title: Command palette
+tags:
+  - keel
+  - spec
+---
+
 # Command palette
 
 ## Purpose

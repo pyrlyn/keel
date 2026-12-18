@@ -1,8 +1,15 @@
+---
+title: Keel product plan
+tags:
+  - keel
+  - reference
+---
+
 # Keel product plan
 
 This document is the working plan for **Keel**, a desktop Git client. It describes what we intend to build, what we will not build, and the decisions that are still open. It will be revised as design and architecture work proceeds.
 
-**Status:** First implementation of the screens in `design/` (see [GUIDE.md](GUIDE.md)). Hosting integration and the other items under "Open decisions" are still ahead.
+**Status:** First implementation of the screens in `design/` (see [[GUIDE|GUIDE.md]]). Hosting integration and the other items under "Open decisions" are still ahead.
 
 ## Goals
 
@@ -44,7 +51,7 @@ Whichever path we choose, v1 should feel native enough on each supported OS: sys
 
 ## Core features
 
-The features below are the intended v1 surface area unless a later milestone explicitly defers one. Details of layout and interaction live in [`../design/README.md`](../design/README.md) and the per-screen specs.
+The features below are the intended v1 surface area unless a later milestone explicitly defers one. Details of layout and interaction live in [[design/README|`../design/README.md`]] and the per-screen specs.
 
 ### Repository browsing
 
@@ -187,7 +194,7 @@ When a decision is made, it should be recorded here with a short rationale and a
 
 ## Decisions
 
-Recorded 2026-11-29. The options weighed and the sources are in [RESEARCH.md](RESEARCH.md).
+Recorded 2026-11-29. The options weighed and the sources are in [[RESEARCH|RESEARCH.md]].
 
 | Decision | Choice | Rationale |
 | --- | --- | --- |

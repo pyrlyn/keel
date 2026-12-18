@@ -1,3 +1,10 @@
+---
+title: Remotes and sync
+tags:
+  - keel
+  - spec
+---
+
 # Remotes and sync
 
 ## Purpose

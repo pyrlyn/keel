@@ -1,3 +1,10 @@
+---
+title: Welcome and onboarding
+tags:
+  - keel
+  - spec
+---
+
 # Welcome and onboarding
 
 ## Purpose

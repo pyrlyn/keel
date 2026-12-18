@@ -1,3 +1,10 @@
+---
+title: Notifications and errors
+tags:
+  - keel
+  - spec
+---
+
 # Notifications and errors
 
 ## Purpose
