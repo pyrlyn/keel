@@ -1,4 +1,4 @@
-min_version = "2026.11.14"
+min_version = "2026.12.10"
 
 [tools]
 # The toolchain the build compiles and runs with (jvmToolchain(25)).
