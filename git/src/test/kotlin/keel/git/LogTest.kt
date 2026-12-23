@@ -322,4 +322,16 @@ class GraphTest {
             assertTrue(commits.first { it.subject.startsWith("Merge branch 'topic'") }.isMerge)
             assertConnected(rows)
         }
+
+    @Test
+    fun filtersHistoryByTheLiteralPathWhenItLooksLikeAGlob() =
+        repoTest {
+            commit("touch glob", "[ab].txt" to "1\n")
+            commit("touch a", "a.txt" to "1\n")
+
+            assertEquals(
+                listOf("touch glob"),
+                repository.log(LogQuery(path = "[ab].txt")).map { it.subject },
+            )
+        }
 }

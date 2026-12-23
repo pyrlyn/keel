@@ -410,4 +410,24 @@ class OperationsTest {
             StageParser.parse(output),
         )
     }
+
+    @Test
+    fun marksOnlyTheNamedConflictResolvedWhenItLooksLikeAGlob() =
+        repoTest {
+            diverge()
+            git("checkout", "-b", "other", "main")
+            commit("other glob", "[ab].txt" to "other\n", "a.txt" to "other\n")
+            git("switch", "topic")
+            commit("topic glob", "[ab].txt" to "topic\n", "a.txt" to "topic\n")
+            assertEquals(GitErrorKind.Conflict, failureKind { repository.merge("other") })
+            assertEquals(listOf("[ab].txt", "a.txt"), repository.conflictFiles().map { it.path })
+
+            write("[ab].txt", "resolved\n")
+            repository.markResolved("[ab].txt")
+
+            assertEquals(
+                listOf("[ab].txt" to true, "a.txt" to false),
+                repository.conflictFiles().map { it.path to it.resolved },
+            )
+        }
 }

@@ -304,4 +304,28 @@ class PatchTest {
             )
         return FileDiff("a.txt", "a.txt", DiffStatus.Modified, hunks = listOf(hunk)) to hunk
     }
+
+    @Test
+    fun stagesLinesOfAFileWhoseNameHoldsATabOrANewline() =
+        repoTest {
+            for (path in listOf("tab\there.txt", "new\nline.txt")) {
+                commit("init $path", path to original)
+                write(path, edited)
+                val file = fileDiff(DiffTarget.Worktree(path))
+                assertEquals(path, file.path)
+
+                repository.applyHunk(file, file.hunks.single(), null, PatchUse.Stage)
+
+                assertEquals(edited, git("show", ":$path"))
+            }
+        }
+
+    @Test
+    fun quotesPatchPathsTheWayGitDoes() {
+        assertEquals("a/plain.txt", PatchParser.quotePath("a/", "plain.txt"))
+        assertEquals("a/we ird.txt", PatchParser.quotePath("a/", "we ird.txt"))
+        assertEquals("\"a/tab\\there.txt\"", PatchParser.quotePath("a/", "tab\there.txt"))
+        assertEquals("\"a/quo\\\"te.txt\"", PatchParser.quotePath("a/", "quo\"te.txt"))
+        assertEquals("\"b/bell\\007.txt\"", PatchParser.quotePath("b/", "bell\u0007.txt"))
+    }
 }
