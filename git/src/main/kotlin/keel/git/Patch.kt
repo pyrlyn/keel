@@ -43,14 +43,47 @@ object PatchBuilder {
         val lines = rewrite(hunk, picked, use)
         val oldCount = lines.count { it.kind != LineKind.Added }
         val newCount = lines.count { it.kind != LineKind.Removed }
+        val lastOld = lines.indexOfLast { it.kind != LineKind.Added }
+        val lastNew = lines.indexOfLast { it.kind != LineKind.Removed }
         return buildString {
             append(fileHeader(file, use, oldCount, newCount))
             append("@@ -${hunk.oldStart},$oldCount +${hunk.newStart},$newCount @@\n")
-            for (line in lines) {
-                append(line.kind.prefix).append(line.text).append('\n')
-                if (line.noNewline) append(NO_NEWLINE_MARKER).append('\n')
+            lines.forEachIndexed { index, line ->
+                // Only the last line of a side can lack its newline. An unselected line turned into context may
+                // now be followed by other lines on one side; there it gets its newline back, and Git would
+                // otherwise glue the next line onto it.
+                val oldEnds = line.noNewline && index == lastOld
+                val newEnds = line.noNewline && index == lastNew
+                when {
+                    line.kind == LineKind.Removed -> {
+                        patchLine(LineKind.Removed, line.text, oldEnds)
+                    }
+
+                    line.kind == LineKind.Added -> {
+                        patchLine(LineKind.Added, line.text, newEnds)
+                    }
+
+                    oldEnds == newEnds -> {
+                        patchLine(LineKind.Context, line.text, oldEnds)
+                    }
+
+                    // A context line can carry the marker for both sides or neither, so it is split in two.
+                    else -> {
+                        patchLine(LineKind.Removed, line.text, oldEnds)
+                        patchLine(LineKind.Added, line.text, newEnds)
+                    }
+                }
             }
         }
+    }
+
+    private fun StringBuilder.patchLine(
+        kind: LineKind,
+        text: String,
+        noNewline: Boolean,
+    ) {
+        append(kind.prefix).append(text).append('\n')
+        if (noNewline) append(NO_NEWLINE_MARKER).append('\n')
     }
 
     /**
