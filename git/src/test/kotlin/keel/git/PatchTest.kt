@@ -123,6 +123,49 @@ class PatchTest {
         }
 
     @Test
+    fun stagingOnlyTheAddedLastLineOfAFileWithoutATrailingNewlineKeepsBothLines() =
+        repoTest {
+            commit("init", "a.txt" to "one\ntwo")
+            write("a.txt", "one\nTWO")
+            val file = fileDiff(DiffTarget.Worktree("a.txt"))
+            val hunk = file.hunks.single()
+
+            repository.applyHunk(file, hunk, setOf(hunk.indexOf(LineKind.Added, "TWO")), PatchUse.Stage)
+
+            assertEquals("one\ntwo\nTWO", git("show", ":a.txt"))
+            assertEquals("one\nTWO", read("a.txt"))
+        }
+
+    @Test
+    fun discardingOnlyTheRemovedLastLineOfAFileWithoutATrailingNewlineKeepsBothLines() =
+        repoTest {
+            commit("init", "a.txt" to "one\ntwo")
+            write("a.txt", "one\nTWO")
+            val file = fileDiff(DiffTarget.Worktree("a.txt"))
+            val hunk = file.hunks.single()
+
+            repository.applyHunk(file, hunk, setOf(hunk.indexOf(LineKind.Removed, "two")), PatchUse.Discard)
+
+            assertEquals("one\ntwo\nTWO", read("a.txt"))
+            assertEquals("one\ntwo", git("show", ":a.txt"))
+        }
+
+    @Test
+    fun unstagingOnlyTheRemovedLastLineOfAFileWithoutATrailingNewlineKeepsBothLines() =
+        repoTest {
+            commit("init", "a.txt" to "one\ntwo")
+            write("a.txt", "one\nTWO")
+            git("add", "a.txt")
+            val file = fileDiff(DiffTarget.Index("a.txt"))
+            val hunk = file.hunks.single()
+
+            repository.applyHunk(file, hunk, setOf(hunk.indexOf(LineKind.Removed, "two")), PatchUse.Unstage)
+
+            assertEquals("one\ntwo\nTWO", git("show", ":a.txt"))
+            assertEquals("one\nTWO", read("a.txt"))
+        }
+
+    @Test
     fun stagesLinesOfAFileWithWindowsLineEndings() =
         repoTest {
             commit("init", "a.txt" to "one\r\ntwo\r\nthree\r\nfour\r\n")
