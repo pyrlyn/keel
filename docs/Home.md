@@ -16,6 +16,7 @@ is the map of the vault: every note is linked from here.
 - [[Usage]]: starting the application, the sections of a workspace window, every keyboard shortcut.
 - [[GUIDE]]: how Keel works, how to run, configure and test it, where it stores its files, and its
   limitations.
+- [[PLAN#Remaining work|Remaining work]]: what is left to do, by priority.
 
 ## How it is built
 

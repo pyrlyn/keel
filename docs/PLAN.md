@@ -209,3 +209,27 @@ Recorded 2026-11-29. The options weighed and the sources are in [[RESEARCH|RESEA
 | Localization | English only | As assumed by this plan. |
 
 Still open: license, pricing and distribution, the first Git host and account binding, the accessibility target level, and how Figma is bound into the workflow.
+
+## Remaining work
+
+As of 2026-12-31. The first implementation of every screen is complete and there is no release yet. What is left is proof that it works outside the development machine, a few product decisions, and the next milestone. Approved work goes to [roadmap.md](../roadmap.md), which is empty today; [ideas.md](../ideas.md) holds the candidates.
+
+### P1: before a first release
+
+- [ ] **Run the checks in CI.** No workflow runs `./gradlew check`; the only one publishes the website. The build also needs the shared settings from another repository. Done when the checks run on macOS, Windows and Linux for every pull request. Source: [[Build]], [ideas.md](../ideas.md).
+- [ ] **Verify what was never tried.** Windows, Linux, a network remote with sign-in, an external merge tool, a screen reader and the three installers. Done when each is recorded as passed or has an issue. Source: [T1](../plan/T1/done.md), [[Overview]].
+
+### P2: decisions and next scope
+
+- [ ] **Choose the license, price and distribution.** The repository has no license file, and the installers are unsigned with no update channel. Done when the choices are recorded under [[PLAN#Decisions|Decisions]]. Source: [[PLAN#Open decisions|Open decisions]].
+- [ ] **Choose the next milestone.** Hosting integration (M6), interactive rebase, submodule actions, syntax highlighting, image diff, live refresh and a credential prompt are goals or ideas without approval. Done when the chosen items are in the roadmap and have cards. Source: [[PLAN#Milestones and roadmap|Milestones]], [ideas.md](../ideas.md).
+
+### P3: polish
+
+- [ ] **Set the accessibility target and the Figma rule.** Both are open decisions. Done when they are recorded under [[PLAN#Decisions|Decisions]].
+- [ ] **Remove stale Figma remarks.** [README.md](../README.md) says that the Figma link is still to come, but [design/README.md](../design/README.md) has it. Done when both agree.
+
+### In progress
+
+- [#11](https://github.com/pyrlyn/keel/pull/11) is a backup of a SonarCloud workflow; it needs a decision to finish or close it.
+- Pending dependency updates are listed in [#10](https://github.com/pyrlyn/keel/issues/10).
